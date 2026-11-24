@@ -11,7 +11,8 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `fishing_spawning.gpkg` | Fishing spawning | |
 | `svos_by_group.gpkg` | SVOs by group | |
 | `svo_omrader.gpkg` | SVO Omraader | |
-| `seabirds.gpkg` | Seabirds | |
+| `seabirds_summer.gpkg` | Seabirds summer (SEAPOP) | top 15% area (`sum == 1` only) |
+| `seabirds_offseason.gpkg` | Seabirds offseason (SEAPOP) | top 15% area (`sum == 1` only) |
 | `coastal_habitats.gpkg` | Coastal habitats | HB19 + Stromrike + Wave exposed coastline |
 | `existing_protection.gpkg` | Existing protection | includes OECM anbefaling 2026 |
 | `proposed_protection.gpkg` | Proposed protection | |
