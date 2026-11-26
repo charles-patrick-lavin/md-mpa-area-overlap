@@ -10,11 +10,11 @@ Trimmed to inputs needed by the Shiny Area Overlap app and `overlap_analysis.R`.
 | Path | Role |
 |------|------|
 | `overlap_analysis.R` | Compact tidyverse + sf + terra overlap script |
-| `data/layers/*.gpkg` | Area Overlap vectors |
+| `data/layers/*.gpkg` | Area Overlap vectors (incl. chlorophyll, carbon, future biodiversity polygons) |
 | `data/reference/` | **CAZ rank** (`caz_rank.tif`), study area, MPA masks |
-| `data/Bio_Oracle/masks/` | Surface Mean chl-a current + SSP585 (mask + display) |
-| `data/carbon/` | Carbon average top-10% GeoTIFFs |
-| `data/future_biodiversity/` | Future richness / alpha-delta top-10% GeoTIFFs |
+| `data/Bio_Oracle/masks/` | Surface Mean chl-a current + SSP585 (mask + display GeoTIFFs) |
+| `data/carbon/` | Carbon average top-10% GeoTIFFs (also as `layers/carbon_average_top10.gpkg`) |
+| `data/future_biodiversity/` | Future richness / alpha-delta top-10% GeoTIFFs (also as layers/*.gpkg) |
 | `data/overlap_sublayers_vs_four_columns.csv` | Precomputed Area Overlap results for Shiny |
 | `data/README.md` | Full data inventory |
 

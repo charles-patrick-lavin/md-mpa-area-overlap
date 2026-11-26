@@ -13,6 +13,11 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `svo_omrader.gpkg` | SVO Omraader | |
 | `seabirds_summer.gpkg` | Seabirds summer (SEAPOP) | top 15% area (`sum == 1` only) |
 | `seabirds_offseason.gpkg` | Seabirds offseason (SEAPOP) | top 15% area (`sum == 1` only) |
+| `chlorophyll_baseline.gpkg` | Chlorophyll (current) | polygonized from mean surface chl-a top 10% mask (2000–2018) |
+| `chlorophyll_ssp585.gpkg` | Chlorophyll (SSP585) | polygonized from mean surface chl-a top 10% mask (2020–2100) |
+| `carbon_average_top10.gpkg` | Carbon | polygonized from carbon average top 10% mask |
+| `future_richness_top10.gpkg` | Future biodiversity | polygonized from future richness top 10% mask |
+| `alpha_delta_positive_top10.gpkg` | Future biodiversity | polygonized from positive alpha-delta top 10% mask |
 | `coastal_habitats.gpkg` | Coastal habitats | HB19 + Stromrike + Wave exposed coastline |
 | `existing_protection.gpkg` | Existing protection | includes OECM anbefaling 2026 |
 | `proposed_protection.gpkg` | Proposed protection | |
