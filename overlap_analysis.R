@@ -27,7 +27,8 @@ layers <- c(
   fishing_spawning            = "fishing_spawning.gpkg",
   svos                        = "svos.gpkg",
   svos_by_group               = "svos_by_group.gpkg",
-  vmes                        = "vmes.gpkg"
+  vmes                        = "vmes.gpkg",
+  corals                      = "corals.gpkg"
 )
 layer_labels <- c(
   verneplan_oppstart = "Verneplan - oppstart",
@@ -43,7 +44,8 @@ layer_labels <- c(
   fishing_spawning = "Fishing spawning",
   svos = "SVOs",
   svos_by_group = "SVOs by group",
-  vmes = "VMEs"
+  vmes = "VMEs",
+  corals = "Corals"
 )
 
 # ---------------------------------------------------------------------------
