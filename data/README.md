@@ -16,11 +16,12 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `chlorophyll_baseline.gpkg` | Chlorophyll (current) | polygonized from mean surface chl-a top 10% mask (2000–2018) |
 | `chlorophyll_ssp585.gpkg` | Chlorophyll (SSP585) | polygonized from mean surface chl-a top 10% mask (2020–2100) |
 | `carbon_average_top10.gpkg` | Carbon | polygonized from carbon average top 10% mask |
+| `current_richness_top10.gpkg` | Future biodiversity | polygonized from current species richness top 10% mask |
 | `future_richness_top10.gpkg` | Future biodiversity | polygonized from future richness top 10% mask |
 | `alpha_delta_positive_top10.gpkg` | Future biodiversity | polygonized from positive alpha-delta top 10% mask |
-| `coastal_habitats.gpkg` | Coastal habitats | HB19 + Stromrike + Wave exposed coastline |
-| `existing_protection.gpkg` | Existing protection | includes OECM anbefaling 2026 |
-| `proposed_protection.gpkg` | Proposed protection | |
+| `coastal_habitats.gpkg` | Coastal habitats | HB19 + Stromrike + Wave exposed (unclipped national; Dec 2026) |
+| `existing_protection.gpkg` | Existing protection | includes OECM anbefaling 2026 (unclipped) |
+| `proposed_protection.gpkg` | Proposed protection | unclipped |
 | `liste_a.gpkg` | Liste A | |
 | `liste_c_fjords.gpkg` | Liste C | |
 | `fjords.gpkg` | Fjords | merged regions |
@@ -64,6 +65,7 @@ Only the two Shiny Chlorophyll layers (mask + display each):
 
 | File | Role |
 |------|------|
+| `current_richness_top10_mask.tif` / `_display.tif` | Current species richness top 10% |
 | `future_richness_top10_mask.tif` / `_display.tif` | Future richness top 10% |
 | `alpha_delta_positive_top10_mask.tif` / `_display.tif` | Positive alpha-delta top 10% |
 
