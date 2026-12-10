@@ -10,7 +10,8 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `vmes.gpkg` | VMEs | |
 | `fishing_spawning.gpkg` | Fishing spawning | |
 | `svos_by_group.gpkg` | SVOs by group | |
-| `svo_omrader.gpkg` | SVO Omraader | |
+| `svo_omrader.gpkg` | SVO Omraader | Marginal ice zone removed (see `svo_marginal_ice_zone.gpkg`) |
+| `svo_marginal_ice_zone.gpkg` | SVO Marginal ice zone | `version`: `2023-2024` (Meld. St. 21) and `2026` (suggested update) |
 | `seabirds_summer.gpkg` | Seabirds summer (SEAPOP) | top 15% area (`sum == 1` only) |
 | `seabirds_offseason.gpkg` | Seabirds offseason (SEAPOP) | top 15% area (`sum == 1` only) |
 | `chlorophyll_baseline.gpkg` | Chlorophyll (current) | polygonized from mean surface chl-a top 10% mask (2000–2018) |
@@ -27,7 +28,6 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `fjords.gpkg` | Fjords | merged regions |
 | `seamounts.gpkg` | Seamounts | |
 | `corals.gpkg` | Corals | cold-water coral polygons |
-| `seasonally_ice_covered_areas.gpkg` | Seasonally ice-covered areas | |
 | `territorialgrense.gpkg` | Maritime grenser - territorialgrense | line |
 | `grunnlinje.gpkg` | Maritime grenser - grunnlinje | line |
 
