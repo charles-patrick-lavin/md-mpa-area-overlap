@@ -1,6 +1,7 @@
 # OBIS species occurrence records
 
 Occurrence data and R scripts used for the **Species Occurrence Overlap** tab (MDir MPA Norge 2026).
+These data include: Red-listed species, 'rare' species, and incoming species (based on Brattegard 2011).
 
 Source: [OBIS](https://obis.org/data/access/) (Ocean Biodiversity Information System), accessed 26 August 2026.
 
