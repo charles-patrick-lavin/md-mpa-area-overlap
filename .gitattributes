@@ -1,3 +1,4 @@
 data/layers/coastal_habitats.gpkg filter=lfs diff=lfs merge=lfs -text
 data/layers/svos_by_group.gpkg filter=lfs diff=lfs merge=lfs -text
 data/layers/*.gpkg_pre_* filter=lfs diff=lfs merge=lfs -text
+data/OBIS[[:space:]]species[[:space:]]occurrence[[:space:]]records/*.rds filter=lfs diff=lfs merge=lfs -text

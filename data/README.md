@@ -69,6 +69,17 @@ Only the two Shiny Chlorophyll layers (mask + display each):
 | `future_richness_top10_mask.tif` / `_display.tif` | Future richness top 10% |
 | `alpha_delta_positive_top10_mask.tif` / `_display.tif` | Positive alpha-delta top 10% |
 
+## `OBIS species occurrence records/`
+
+OBIS occurrence points + download/treatment scripts for the Species Occurrence Overlap tab. See that folder’s `README.md`. Large `*.rds` files use Git LFS.
+
+| File | Role |
+|------|------|
+| `all_obis_species_records.rds` | Full OBIS extract (~614 MB, LFS) |
+| `records_study_area.rds` | Study-area-clipped points for Shiny |
+| `overlap_species_vs_four_columns.csv` | Precomputed species–CAZ/MPA overlap table |
+| `scripts/` | Download, clip, label, and QC R scripts |
+
 ## Root
 
 | File | Role |
