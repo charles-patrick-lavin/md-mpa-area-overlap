@@ -32,11 +32,23 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `territorialgrense.gpkg` | Maritime grenser - territorialgrense | line |
 | `grunnlinje.gpkg` | Maritime grenser - grunnlinje | line |
 
+## `Zonation_results/` (CAZ / RBA priority products)
+
+| File | Role |
+|------|------|
+| `Species_test_20260611_CAZ.rank.compressed.tif` | Full original Zonation CAZ/RBA rank raster (0–1) |
+| `RBA_rank_top10.tif` | Top 10% cells (rank >= 0.9); continuous ranks retained |
+| `RBA_rank_top30.tif` | Top 30% cells (rank >= 0.7); continuous ranks retained |
+| `RBA_rank_top10_polygons.gpkg` | Top 10% outline polygons (4-panel figure C) |
+| `RBA_rank_top30_polygons.gpkg` | Top 30% outline polygons (4-panel figure D) |
+
+See `Zonation_results/README.md` for details.
+
 ## `reference/` (CAZ + study area + MPA masks)
 
 | File | Role |
 |------|------|
-| `caz_rank.tif` | **CAZ rank raster** (main Zonation surface) |
+| `caz_rank.tif` | **CAZ rank raster** (main Zonation surface; same grid as full original above) |
 | `mpa_masked.tif` | CAZ masked to study area (Shiny deploy) |
 | `mpa_top10.tif` | Top 10% mask (rank >= 0.9) |
 | `study_area.gpkg` | Study area polygon |

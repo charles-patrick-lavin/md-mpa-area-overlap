@@ -11,6 +11,7 @@ Trimmed to inputs needed by the Shiny Area Overlap app and `overlap_analysis.R`.
 |------|------|
 | `overlap_analysis.R` | Compact tidyverse + sf + terra overlap script |
 | `data/layers/*.gpkg` | Area Overlap vectors (incl. chlorophyll, carbon, future biodiversity polygons) |
+| `data/Zonation_results/` | Full CAZ/RBA rank + top 10%/30% rasters and polygons |
 | `data/reference/` | **CAZ rank** (`caz_rank.tif`), study area, MPA masks |
 | `data/Bio_Oracle/masks/` | Surface Mean chl-a current + SSP585 (mask + display GeoTIFFs) |
 | `data/carbon/` | Carbon average top-10% GeoTIFFs (also as `layers/carbon_average_top10.gpkg`) |
