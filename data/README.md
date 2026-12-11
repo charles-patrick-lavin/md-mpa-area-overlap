@@ -27,6 +27,7 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 | `liste_c_fjords.gpkg` | Liste C | |
 | `fjords.gpkg` | Fjords | merged regions |
 | `seamounts.gpkg` | Seamounts | |
+| `seasonally_ice_covered_areas_15pct.gpkg` | Seasonally ice-covered areas (15 % frequency) | NPolar sea-ice frequency 15%; March max − September min belt |
 | `corals.gpkg` | Corals | cold-water coral polygons |
 | `territorialgrense.gpkg` | Maritime grenser - territorialgrense | line |
 | `grunnlinje.gpkg` | Maritime grenser - grunnlinje | line |
