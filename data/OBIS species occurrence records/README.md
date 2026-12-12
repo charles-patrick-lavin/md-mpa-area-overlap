@@ -9,7 +9,7 @@ Source: [OBIS](https://obis.org/data/access/) (Ocean Biodiversity Information Sy
 
 | File | Description |
 |------|-------------|
-| `all_obis_species_records.gpkg` | Full OBIS point extract for target species (all queried occurrences in the download bbox) as GeoPackage. Core occurrence / taxonomy fields retained (not the full 200+ OBIS attribute dump). Large (Git LFS). |
+| `all_obis_species_records.gpkg` | Full OBIS point extract (~5.1M points in the download bbox) as GeoPackage. Core occurrence / taxonomy fields only (species names, higher taxonomy, depth, date, dataset, basisOfRecord) — not the full 200+ OBIS attribute dump. ~1.7 GB (Git LFS). |
 | `records_study_area.rds` | Slim point table clipped to the study-area polygon (used by Shiny). |
 | `meta.rds` | Dataset labels / species counts for the UI. |
 | `overlap_species_vs_four_columns.csv` | Precomputed overlap of each species’ points vs established / proposed MPA and CAZ top 10% / 30%. |
