@@ -122,15 +122,15 @@ props_one <- function(m, refs, rank, km2) {
 
 # Reference stack -----------------------------------------------------------
 message("Loading reference rasters...")
-rank <- rast(path_or_url("data", "reference", "caz_rank.tif"))
-sa   <- st_read(path_or_url("data", "reference", "study_area.gpkg"), quiet = TRUE)
+rank <- rast(path_or_url("data", "reference_for_shiny_app", "caz_rank.tif"))
+sa   <- st_read(path_or_url("data", "reference_for_shiny_app", "study_area.gpkg"), quiet = TRUE)
 rank <- mask(rank, vect(st_transform(st_make_valid(sa), crs(rank))), touches = TRUE)
 km2  <- cellSize(rank, unit = "km")
 
 # Prefer precomputed MPA masks when present; else build from vector layers
 # Always align to `rank` (precomputed masks can differ after study-area masking)
-est_path <- path_or_url("data", "reference", "established_mpa_mask.tif")
-prop_path <- path_or_url("data", "reference", "proposed_mpa_mask.tif")
+est_path <- path_or_url("data", "reference_for_shiny_app", "established_mpa_mask.tif")
+prop_path <- path_or_url("data", "reference_for_shiny_app", "proposed_mpa_mask.tif")
 refs <- list(
   established_MPAs = to_mask(
     tryCatch(rast(est_path), error = function(e) read_vec("verneplan_oppstart.gpkg")),

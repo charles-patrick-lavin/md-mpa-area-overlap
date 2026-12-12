@@ -1,6 +1,6 @@
 # Download / refresh OBIS for Brattegard + Red List species that have a
 # definitive current_day SDM (after has_sdm alignment), and are missing from
-# all_obis_species_records.rds — plus optionally refresh all mismatched names.
+# all_obis_species_records.gpkg — plus optionally refresh all mismatched names.
 #
 # Run:
 #   Rscript "C:/Users/CPL/OneDrive - NIVA/2025/MD_Anbud_2025/species_occurrence_viewer/download_obis_mismatch_update.R"
@@ -60,11 +60,11 @@ MPA <- st_read(file.path(project_dir, "MPA_area_without_Bouvet.shp"), quiet = TR
 MPA_wgs84 <- st_transform(MPA, 4326) %>% st_make_valid()
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(MPA_wgs84)))
 
-rds_path <- file.path(project_dir, "all_obis_species_records.rds")
-existing <- readRDS(rds_path)
+obis_path <- file.path(project_dir, "all_obis_species_records.gpkg")
+existing <- st_read(obis_path, quiet = TRUE)
 already <- unique(existing$queried_species)
 to_get <- setdiff(target_spp, already)
-cat("Already in RDS: ", length(intersect(target_spp, already)), "\n")
+cat("Already in GeoPackage: ", length(intersect(target_spp, already)), "\n")
 cat("Still to download: ", length(to_get), "\n")
 if (length(to_get)) {
   cat("To download:\n")
@@ -113,12 +113,13 @@ if (!length(to_get)) {
 
     backup <- file.path(
       project_dir,
-      paste0("all_obis_species_records_backup_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".rds")
+      paste0("all_obis_species_records_backup_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".gpkg")
     )
-    file.copy(rds_path, backup)
-    saveRDS(combined, rds_path)
+    file.copy(obis_path, backup)
+    if (file.exists(obis_path)) unlink(obis_path)
+    st_write(combined, obis_path, layer = "all_obis_species_records", delete_dsn = TRUE, quiet = TRUE)
     cat("Backup: ", backup, "\n")
-    cat("Updated RDS rows: ", nrow(existing), " -> ", nrow(combined), "\n")
+    cat("Updated GeoPackage rows: ", nrow(existing), " -> ", nrow(combined), "\n")
     cat(
       "New queried species added: ",
       length(setdiff(unique(new_sf$queried_species), already)),

@@ -68,11 +68,15 @@ cat("\n=== NOT in app: ", nrow(missing), " species ===\n", sep = "")
 print(as.data.frame(missing))
 
 # Optional deeper check: presence in full OBIS RDS (slow ~5–10 min)
-do_deep <- FALSE  # set TRUE to also check all_obis_species_records.rds
+do_deep <- FALSE  # set TRUE to also check all_obis_species_records.gpkg
 if (do_deep && nrow(missing)) {
-  cat("\nDeep check against full OBIS RDS...\n")
+  cat("\nDeep check against full OBIS GeoPackage...\n")
   flush.console()
-  obis_spp <- unique(readRDS(file.path(project_dir, "all_obis_species_records.rds"))$queried_species)
+  obis_spp <- unique(
+    st_drop_geometry(
+      st_read(file.path(project_dir, "all_obis_species_records.gpkg"), quiet = TRUE)
+    )$queried_species
+  )
   missing <- missing %>%
     mutate(
       in_obis_bbox_extract = species %in% obis_spp,

@@ -203,14 +203,14 @@ length(without_SDM_spp)
 #
 #saveRDS(
 #  all_records_sf,
-#  "all_obis_species_records.rds"
+#  "all_obis_species_records.gpkg"
 #)
 
 
 
 # Leaflet of species records
 # load data if saved previously
-all_records_sf <- readRDS("all_obis_species_records.rds")
+all_records_sf <- st_read("all_obis_species_records.gpkg", quiet = TRUE)
 
 # Brattegard / Red List split by MPA Europe SDM status:
 #   "Brattegard"              = in Brattegard & MPA Europe has_sdm == TRUE

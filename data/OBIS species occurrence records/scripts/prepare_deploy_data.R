@@ -65,9 +65,17 @@ MPA_wgs84 <- st_transform(MPA, 4326) %>%
   dplyr::select(geometry)
 
 # ---- OBIS records ----
-rds_path <- file.path(project_dir, "all_obis_species_records.rds")
-msg("Reading OBIS RDS (large file — may take a few minutes): ", rds_path)
-all_records_sf <- readRDS(rds_path)
+obis_path <- file.path(project_dir, "all_obis_species_records.gpkg")
+if (!file.exists(obis_path)) {
+  # legacy fallback
+  obis_path <- file.path(project_dir, "all_obis_species_records.rds")
+}
+msg("Reading OBIS records (large file — may take a few minutes): ", obis_path)
+all_records_sf <- if (grepl("\\.gpkg$", obis_path, ignore.case = TRUE)) {
+  st_read(obis_path, quiet = TRUE)
+} else {
+  readRDS(obis_path)
+}
 msg("Loaded ", nrow(all_records_sf), " rows, ", ncol(all_records_sf), " columns")
 
 keep_cols <- c(

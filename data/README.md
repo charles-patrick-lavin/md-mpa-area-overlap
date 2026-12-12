@@ -44,7 +44,7 @@ Trimmed to files needed for the Shiny Area Overlap app and the compact overlap s
 
 See `Zonation_results/README.md` for details.
 
-## `reference/` (CAZ + study area + MPA masks)
+## `reference_for_shiny_app/` (CAZ + study area + MPA masks)
 
 | File | Role |
 |------|------|
@@ -74,7 +74,7 @@ Only the two Shiny Chlorophyll layers (mask + display each):
 | `carbon_average_top10_mask.tif` | Presence mask |
 | `carbon_average_top10_display.tif` | Map display |
 
-## `future_biodiversity/`
+## `current_future_biodiversity/`
 
 | File | Role |
 |------|------|
@@ -88,7 +88,7 @@ OBIS occurrence points + download/treatment scripts for the Species Occurrence O
 
 | File | Role |
 |------|------|
-| `all_obis_species_records.rds` | Full OBIS extract (~614 MB, LFS) |
+| `all_obis_species_records.gpkg` | Full OBIS point extract as GeoPackage (core fields; LFS) |
 | `records_study_area.rds` | Study-area-clipped points for Shiny |
 | `overlap_species_vs_four_columns.csv` | Precomputed species–CAZ/MPA overlap table |
 | `scripts/` | Download, clip, label, and QC R scripts |
@@ -102,7 +102,7 @@ OBIS occurrence points + download/treatment scripts for the Species Occurrence O
 ## Example URLs
 
 ```
-https://raw.githubusercontent.com/charles-patrick-lavin/md-mpa-area-overlap/main/data/reference/caz_rank.tif
+https://raw.githubusercontent.com/charles-patrick-lavin/md-mpa-area-overlap/main/data/reference_for_shiny_app/caz_rank.tif
 https://raw.githubusercontent.com/charles-patrick-lavin/md-mpa-area-overlap/main/data/layers/fjords.gpkg
 https://raw.githubusercontent.com/charles-patrick-lavin/md-mpa-area-overlap/main/data/overlap_sublayers_vs_four_columns.csv
 ```

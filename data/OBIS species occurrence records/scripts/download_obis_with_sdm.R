@@ -5,7 +5,7 @@
 #   setwd("C:/Users/CPL/OneDrive - NIVA/2025/MD_Anbud_2025")
 #   source("species_occurrence_viewer/download_obis_with_sdm.R")
 #
-# Appends new points into all_obis_species_records.rds (after backup).
+# Appends new points into all_obis_species_records.gpkg (after backup).
 
 library(dplyr)
 library(tibble)
@@ -38,10 +38,11 @@ MPA <- st_read(file.path(project_dir, "MPA_area_without_Bouvet.shp"), quiet = TR
 MPA_wgs84 <- st_transform(MPA, 4326) %>% st_make_valid()
 bbox_wkt <- st_as_text(st_as_sfc(st_bbox(MPA_wgs84)))
 
-existing <- readRDS(file.path(project_dir, "all_obis_species_records.rds"))
+obis_path <- file.path(project_dir, "all_obis_species_records.gpkg")
+existing <- st_read(obis_path, quiet = TRUE)
 already <- unique(existing$queried_species)
 to_get <- setdiff(spp_with_sdm, already)
-cat("Already in RDS: ", length(intersect(spp_with_sdm, already)), "\n")
+cat("Already in GeoPackage: ", length(intersect(spp_with_sdm, already)), "\n")
 cat("Still to download: ", length(to_get), "\n")
 
 if (!length(to_get)) {
@@ -82,12 +83,13 @@ if (!length(to_get)) {
 
     backup <- file.path(
       project_dir,
-      paste0("all_obis_species_records_backup_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".rds")
+      paste0("all_obis_species_records_backup_", format(Sys.time(), "%Y%m%d_%H%M%S"), ".gpkg")
     )
-    file.copy(file.path(project_dir, "all_obis_species_records.rds"), backup)
-    saveRDS(combined, file.path(project_dir, "all_obis_species_records.rds"))
+    file.copy(obis_path, backup)
+    if (file.exists(obis_path)) unlink(obis_path)
+    st_write(combined, obis_path, layer = "all_obis_species_records", delete_dsn = TRUE, quiet = TRUE)
     cat("Backup: ", backup, "\n")
-    cat("Updated RDS rows: ", nrow(existing), " -> ", nrow(combined), "\n")
+    cat("Updated GeoPackage rows: ", nrow(existing), " -> ", nrow(combined), "\n")
   }
 }
 
