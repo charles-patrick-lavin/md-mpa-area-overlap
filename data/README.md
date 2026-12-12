@@ -80,7 +80,8 @@ Only the two Shiny Chlorophyll layers (mask + display each):
 |------|------|
 | `current_richness_top10_mask.tif` / `_display.tif` | Current species richness top 10% |
 | `future_richness_top10_mask.tif` / `_display.tif` | Future richness top 10% |
-| `alpha_delta_positive_top10_mask.tif` / `_display.tif` | Positive alpha-delta top 10% |
+| `alpha_delta_positive_top10_mask.tif` / `_display.tif` | Strongest positive change in richness (top 10% of positive deltas) |
+| `alpha_delta_negative_bottom10_mask.tif` / `_display.tif` | Strongest negative change in richness (bottom 10% of negative deltas) |
 
 ## `OBIS species occurrence records/`
 
